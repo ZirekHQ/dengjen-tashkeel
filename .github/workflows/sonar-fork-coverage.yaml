@@ -26,8 +26,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # The PR head, not the default ephemeral merge commit: the scan must analyse a SHA
-          # that matches the PR so the status lands on the commit branch protection checks.
+          # The PR head, not the default merge commit: the shared scan analyses the head
+          # SHA, so the coverage report must come from the same source lines.
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
 
