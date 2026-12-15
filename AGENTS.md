@@ -25,4 +25,6 @@ Arabic diacritization (tashkeel) in Rust with an ONNX model, shipped as a Rust c
 
 # Git
 - Squash-merged Conventional Commit PR titles ending in `(#issue)` or `NO_ISSUE`; mark breaking changes with `!` or a `BREAKING CHANGE:` footer. No `CHANGELOG` file: releases carry the notes.
+- Name branches `<type>/<issue>_<snake_case_description>` (`<issue>` is the bare number, e.g. `306`), or `<type>/NO_ISSUE_<snake_case_description>` when no issue exists.
+- Keep pre-existing issues out of the change; file an issue instead.
 - Never edit a test to make it pass.
