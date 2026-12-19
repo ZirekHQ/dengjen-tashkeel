@@ -30,7 +30,7 @@ C4Container
     }
 
     Container_Ext(java, "Java bindings", "bindings/java (separate Gradle project)", "Loads the C ABI's native library directly (JDK Foreign Function & Memory API)")
-    System_Ext(dengjentts, "dengjen", "Optionally links this crate for Arabic phonemization (feature-gated)")
+    System_Ext(dengjentts, "dengjen", "Optionally links this crate for Arabic diacritization (feature-gated)")
 
     Rel(caller, cli, "Invokes")
     Rel(cli, core, "Uses")
