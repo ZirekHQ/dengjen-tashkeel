@@ -170,7 +170,7 @@ jobs:
       needs.release.result == 'success' && needs.crates.result == 'success' &&
       needs.java.result == 'success' && needs.python.result == 'success' }}
     permissions: {}
-    uses: ZirekHQ/.github/.github/workflows/announce-release.yaml@89cdbc5979a4cff29ca5dac35a5d6ec1c5373ab9 # v1.5.0
+    uses: ZirekHQ/.github/.github/workflows/announce-release.yaml@25b49a0da1e43de3a1e4c452c337c7de09e85eae # v1.6.0
     with:
       tag: v${{ needs.tag-and-release.outputs.version }}
     secrets:
