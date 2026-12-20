@@ -47,7 +47,7 @@ built shared library (`.so`/`.dylib`/`.dll`) together with `dengjen_tashkeel.h` 
 the library and include the header, no need to build from source.
 
 The library and header are also available through a self-hosted
-https://learn.microsoft.com/en-us/vcpkg/consuming/git-registries[vcpkg custom registry] — this
+https://learn.microsoft.com/en-us/vcpkg/maintainers/registries[vcpkg custom registry] — this
 repository itself, referenced directly by git, no separate server needed. Add it to your
 project's `vcpkg-configuration.json`:
 

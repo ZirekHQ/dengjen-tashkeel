@@ -17,13 +17,13 @@ name and clashes with the CPU package.
 
 The default `ort-static` feature downloads prebuilt ONNX Runtime binaries at build time. On an
 offline machine or an unsupported target, build with the `ort-dylib` feature and supply a system
-library instead; see xref:installation.adoc#_rust[Rust installation].
+library instead; see xref:installation.adoc#rust[Rust installation].
 
 == Java: native library not found
 
 Native jars exist only for `linux-x86_64`, `windows-x64`, and `macos-aarch64`. On other
 platforms, build the C ABI library and set `-Ddengjen.tashkeel.native.library.path` to the file;
-see xref:installation.adoc#_java[Java installation].
+see xref:installation.adoc#java[Java installation].
 
 == C: `dengjen_tashkeel_init` returns `DENGJEN_TASHKEEL_ALREADY_INITIALIZED`
 
