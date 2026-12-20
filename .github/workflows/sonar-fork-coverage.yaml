@@ -56,6 +56,6 @@ jobs:
           pip install --only-binary :all: pytest==9.1.1 pytest-cov==7.1.0
           pytest test_ffi_usage_example.py --cov=. --cov-report=xml:coverage-python.xml
 
-      - uses: ZirekHQ/.github/actions/sonar-fork-reports@89cdbc5979a4cff29ca5dac35a5d6ec1c5373ab9 # v1.5.0
+      - uses: ZirekHQ/.github/actions/sonar-fork-reports@25b49a0da1e43de3a1e4c452c337c7de09e85eae # v1.6.0
         with:
           reports: crates/capi/coverage-python.xml
