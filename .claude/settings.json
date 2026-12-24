@@ -8,9 +8,9 @@
     }
   },
   "enabledPlugins": {
-    "java@ustekai-skills": true,
-    "jvm@ustekai-skills": true,
-    "python@ustekai-skills": true,
-    "rust@ustekai-skills": true
+    "java-standards@ustekai-skills": true,
+    "jvm-standards@ustekai-skills": true,
+    "python-standards@ustekai-skills": true,
+    "rust-standards@ustekai-skills": true
   }
 }
