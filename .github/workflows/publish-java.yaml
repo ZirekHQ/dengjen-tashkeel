@@ -209,7 +209,7 @@ jobs:
             [ -z "${!name}" ] && missing+=("$name")
           done
           if [ ${#missing[@]} -gt 0 ]; then
-            echo "::error::Missing required secret(s) (SONATYPE_USERNAME/SONATYPE_PASSWORD are mapped in release.yaml): ${missing[*]}"
+            echo "::error::Missing required secret(s) (set them on the maven-central environment): ${missing[*]}"
             exit 1
           fi
 

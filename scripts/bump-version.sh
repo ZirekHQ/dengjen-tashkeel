@@ -83,7 +83,8 @@ for sub_crate_toml in crates/capi/Cargo.toml crates/cli/Cargo.toml crates/python
   fi
 done
 
-cargo check --quiet
+# Refreshes Cargo.lock without compiling: the Prepare release job holds a write token.
+cargo update --workspace --quiet
 
 echo "Bumped ${old_version} -> ${new_version}:"
 git diff --stat -- Cargo.toml Cargo.lock bindings/java/build.gradle.kts README.md \
