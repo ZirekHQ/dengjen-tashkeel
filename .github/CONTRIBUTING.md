@@ -61,12 +61,9 @@ packages to diverge, so don't let them.
    `AUTOMATION_APP_PRIVATE_KEY` must be shared with this repo. Without
    them the PR opens with `GITHUB_TOKEN` and its checks don't start until
    someone closes and reopens it.
-   `publish-python.yaml`'s `environment: pypi` and `publish-java.yaml`'s
-   `environment: maven-central` stay as the per-registry approval points.
-   `release.yaml` reads the Central user token from the org secrets
-   `SONATYPE_USERNAME` and `SONATYPE_PASSWORD` (both halves are secrets) and
-   the GPG key from `JRELEASER_GPG_*`; an environment secret of the same name
-   would shadow an org one, so keep them out of the environments.
+   Registry publishing jobs run in the `pypi`, `maven-central` and `publish` (crates.io)
+   environments, which only `main` may deploy to. The Central user token and
+   the GPG key are `maven-central` environment secrets named `JRELEASER_*`.
 4. Once the release archives exist, refresh the vcpkg port and Conan
    recipe's checksums against them and open a PR -- see
    [packaging/README.md](../packaging/README.md). These necessarily lag one
