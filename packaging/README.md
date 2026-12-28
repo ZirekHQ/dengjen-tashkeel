@@ -91,4 +91,5 @@ Instead:
 ## Conan test_package
 
 `packaging/conan/test_package` links a C program against the package and runs it. The
-`conan-package` CI job runs `conan create` on Linux, macOS and Windows.
+`conan-package` CI job runs `conan create` on Linux and Windows for every pull request.
+`macos.yaml` runs it on macOS after each merge to `main` and nightly.

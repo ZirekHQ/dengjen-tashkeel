@@ -1,0 +1,47 @@
+name: macOS
+
+# Hosted macOS arm64 runners often never pick up a job (actions/runner#4833), so these jobs
+# stay off pull requests. Release builds keep their own macOS jobs.
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "27 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: cargo test (workspace, without the python crate)
+        run: cargo test --workspace --exclude dengjen-tashkeel-python --locked --no-fail-fast
+
+  conan-package:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install Conan
+        run: pip install --only-binary ':all:' conan==2.33.0
+      - name: Create the package and run test_package
+        run: |
+          conan profile detect
+          conan create packaging/conan --build=missing
