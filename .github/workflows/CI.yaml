@@ -52,8 +52,8 @@ jobs:
         run: pytest test_ffi_usage_example.py
 
   test-platform:
-    # These release targets otherwise first compile in the release job; macos.yaml covers
-    # aarch64-apple-darwin off pull requests. The python crate is excluded: it is linked against
+    # These release targets otherwise first compile in the release job; the `macos` job and
+    # macos.yaml cover aarch64-apple-darwin. The python crate is excluded: it is linked against
     # a system libpython here and is covered by `test` and python-wheel.yaml.
     name: test-platform (${{ matrix.runner }})
     runs-on: ${{ matrix.runner }}
@@ -159,7 +159,7 @@ jobs:
 
   # Merging the version-bump PR publishes a release, so only that PR waits for a macOS runner.
   macos:
-    if: startsWith(github.head_ref, 'chore/bump-')
+    if: startsWith(github.head_ref || github.ref_name, 'chore/bump-')
     uses: ./.github/workflows/macos.yaml # zizmor: ignore[self-repository] CI is pinned to zizmor v1.28.0, which predates $/ syntax support
     permissions:
       contents: read
