@@ -141,9 +141,9 @@ dengjen-tashkeel-cli` (published to crates.io).
 | Conan recipe | macOS armv8, Linux x86_64, Windows x86_64 (MSVC only) |
 
 CI exercises the Rust workspace on Linux x86_64, Linux aarch64, and Windows for every pull
-request, and on macOS after each merge to `main` and nightly. On x86_64, the bundled ONNX
-Runtime needs a CPU with AVX2 (CI fails fast on runners without it). Minimum supported Rust
-version: 1.92.0.
+request, and on macOS for every version-bump pull request, after each merge to `main` and
+nightly. On x86_64, the bundled ONNX Runtime needs a CPU with AVX2 (CI fails fast on runners
+without it). Minimum supported Rust version: 1.92.0.
 
 ## Quick start
 
