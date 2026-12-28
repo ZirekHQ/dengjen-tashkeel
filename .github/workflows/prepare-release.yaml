@@ -120,11 +120,19 @@ jobs:
           branch="chore/bump-${VERSION}"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # The owner in `head` leaves out forks. The assignment lets `set -e` stop on a failed lookup.
+          open_pr="$(gh api --method GET "repos/${GITHUB_REPOSITORY}/pulls" \
+            -f state=open -f head="${GITHUB_REPOSITORY_OWNER}:${branch}" --jq '.[0].number // empty')"
+          if [ -n "$open_pr" ]; then
+            echo "::notice::Release PR #${open_pr} for ${branch} is already open -- skipping"
+            exit 0
+          fi
           git checkout -b "$branch"
           git add Cargo.toml Cargo.lock bindings/java/build.gradle.kts README.md \
             docs/modules/ROOT/pages/installation.adoc crates/capi/Cargo.toml crates/cli/Cargo.toml crates/python/Cargo.toml
           git commit -m "chore: bump workspace version -> ${VERSION}"
-          git push -u origin "$branch"
+          # Overwrites a branch left without an open PR, unless it moved since the checkout.
+          git push --force-with-lease -u origin "$branch"
           gh pr create --title "chore: bump workspace version -> ${VERSION}" \
             --body "Computed by \`prepare-release.yaml\` from Conventional Commit subjects since the last tag (see \`scripts/next-version.sh\`). **Merging this releases v${VERSION}**: \`release.yaml\` tags this merge commit \`v${VERSION}\` and triggers \`github-release.yaml\` (GitHub Release), \`publish-python.yaml\` (PyPI), \`publish-java.yaml\` (Maven Central), and \`publish-crates.yaml\` (crates.io) automatically, no further approval needed. The required checks on this PR are the only gate: review the version and the diff before merging (the vcpkg/Conan follow-up in CONTRIBUTING.md's step 4 still needs its own PR once the release archives exist)." \
             --base main --head "$branch"
