@@ -1,8 +1,9 @@
 name: macOS
 
 # Hosted macOS arm64 runners often never pick up a job (actions/runner#4833), so these jobs
-# stay off pull requests. Release builds keep their own macOS jobs.
+# stay off pull requests, except the version-bump PR, where CI.yaml calls this workflow.
 on:
+  workflow_call:
   push:
     branches:
       - main
@@ -14,7 +15,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.sha }}
+  # A called workflow sees the caller's name, so the prefix keeps this apart from CI.yaml's group.
+  group: macos-${{ github.workflow }}-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
