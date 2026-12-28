@@ -120,9 +120,9 @@ jobs:
           branch="chore/bump-${VERSION}"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # --head also matches forks. The assignment lets `set -e` stop on a failed lookup.
-          open_pr="$(gh pr list --head "$branch" --state open --json number,isCrossRepository \
-            --jq '[.[] | select(.isCrossRepository | not)][0].number')"
+          # The owner in `head` leaves out forks. The assignment lets `set -e` stop on a failed lookup.
+          open_pr="$(gh api --method GET "repos/${GITHUB_REPOSITORY}/pulls" \
+            -f state=open -f head="${GITHUB_REPOSITORY_OWNER}:${branch}" --jq '.[0].number // empty')"
           if [ -n "$open_pr" ]; then
             echo "::notice::Release PR #${open_pr} for ${branch} is already open -- skipping"
             exit 0
